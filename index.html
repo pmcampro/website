@@ -11,7 +11,7 @@
 </head>
 <body>
 <header><div class="shell nav">
-<a class="brand" href="index.html"><img src="assets/pmcam-icon.png" alt="">PMCam PRO</a><nav aria-label="Main navigation" data-i18n="nav" data-i18n-attr="aria-label"><a href="index.html" aria-current="page" data-i18n="home" data-page-link="">Home</a><a href="privacy.html" data-i18n="privacy" data-page-link="">Privacy</a><a href="support.html" data-i18n="support" data-page-link="">Support</a><a href="terms.html" data-i18n="terms" data-page-link="">Terms</a></nav><div class="language-picker" hidden="hidden">
+<a class="brand" href="index.html"><img src="assets/pmcam-icon.png" alt="">PMCam PRO</a><nav aria-label="Main navigation" data-i18n="nav" data-i18n-attr="aria-label"><a href="index.html" aria-current="page" data-i18n="home" data-page-link="">Home</a><a id="user-manual-link" href="manual.html?lang=en">User Manual</a><a href="privacy.html" data-i18n="privacy" data-page-link="">Privacy</a><a href="support.html" data-i18n="support" data-page-link="">Support</a><a href="terms.html" data-i18n="terms" data-page-link="">Terms</a></nav><div class="language-picker" hidden="hidden">
 <label for="site-language" data-i18n="language" class="sr-only">Language</label><select id="site-language"><option value="en" lang="en">English</option>
 <option value="es" lang="es">Español</option>
 <option value="ja" lang="ja">日本語</option>
@@ -40,5 +40,31 @@
 <a href="privacy.html" data-i18n="index.26" data-page-link="">Read the privacy policy</a></section></main><footer><div class="shell foot">
 <span>© 2027 PMCam PRO</span><nav aria-label="Footer" data-i18n="footer" data-i18n-attr="aria-label"><a href="privacy.html" data-i18n="privacyFull" data-page-link="">Privacy Policy</a><a href="support.html" data-i18n="support" data-page-link="">Support</a><a href="terms.html" data-i18n="termsFull" data-page-link="">Terms of Use</a></nav>
 </div></footer>
+<script>
+(() => {
+  // The existing website language.js remains the source of truth.
+  // This single link is translated here so existing JSON files need no changes.
+  const labels = {
+    en: "User Manual",
+    es: "Manual de usuario",
+    ja: "ユーザーマニュアル",
+    ko: "사용자 매뉴얼",
+    "zh-Hans": "用户手册",
+    "zh-Hant": "使用手冊"
+  };
+  const link = document.getElementById("user-manual-link");
+  const root = document.documentElement;
+  function syncManualLink() {
+    const lang = Object.hasOwn(labels, root.lang) ? root.lang : "en";
+    link.textContent = labels[lang];
+    link.setAttribute("href", "manual.html?lang=" + encodeURIComponent(lang));
+  }
+  syncManualLink();
+  new MutationObserver(syncManualLink).observe(root, {
+    attributes: true,
+    attributeFilter: ["lang"]
+  });
+})();
+</script>
 </body>
 </html>
